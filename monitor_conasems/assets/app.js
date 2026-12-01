@@ -97,8 +97,15 @@ function updateStats(){
     <div class="stat"><div class="num">${dates.length}</div><div class="label">Dias com publicações</div></div>
     <div class="stat"><div class="num">${new Set(DATA.flatMap(x => categories(x))).size}</div><div class="label">Categorias identificadas</div></div>`;
 
-  const latest = DATA.map(x => x.dataISO).filter(Boolean).sort().pop();
-  if(latest) $("lastDate").textContent = formatDateISO(latest);
+const latestCollection = DATA
+  .map(x => String(x.coleta || x.coleta_em || x.COLETA_EM || "").trim())
+  .filter(Boolean)
+  .sort()
+  .pop();
+
+$("lastDate").textContent = latestCollection
+  ? formatDateISO(latestCollection.slice(0, 10))
+  : "—";
 }
 
 function matches(r){
